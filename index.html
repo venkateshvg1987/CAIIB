@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAIIB Exam Prep Tracker & Study Matrix</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS variables for a curated HSL color palette - Light Ivory Theme */
+        :root {
+            --bg-dark: hsl(38, 35%, 95%); /* Warm Soft Ivory */
+            --bg-card: hsla(38, 40%, 99%, 0.9);
+            --bg-card-border: hsla(38, 15%, 82%, 0.7);
+            --primary: hsl(26, 75%, 38%); /* Warm Terracotta / Sienna */
+            --primary-glow: hsla(26, 75%, 45%, 0.15);
+            --primary-bg: hsla(26, 75%, 45%, 0.08);
+            --secondary: hsl(35, 60%, 40%); /* Rich Warm Gold */
+            --secondary-bg: hsla(35, 60%, 40%, 0.08);
+            --accent: hsl(135, 45%, 32%); /* Soft Forest Green */
+            --accent-bg: hsla(135, 45%, 32%, 0.12);
+            --text-main: hsl(30, 25%, 15%); /* Deep Warm Charcoal */
+            --text-muted: hsl(30, 10%, 42%); /* Muted Warm Grey */
+            --border-color: hsla(38, 15%, 83%, 0.7);
+            --glass-blur: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Global Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(38, 60%, 98%, 1) 0, transparent 60%),
+                radial-gradient(at 50% 0%, hsla(35, 40%, 94%, 0.7) 0, transparent 60%),
+                radial-gradient(at 100% 100%, hsla(26, 30%, 90%, 0.5) 0, transparent 60%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+
+        /* Authentication Page Overlay */
+        #auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at center, hsla(210, 100%, 20%, 0.2) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(var(--glass-blur));
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Global Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title-area h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid hsla(0, 72%, 50%, 0.4);
+            color: hsl(0, 100%, 70%);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: hsl(0, 72%, 50%);
+            color: white;
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Dashboard Overview Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(var(--glass-blur));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 150, 255, 0.15);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-card.accent::before {
+            background: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            margin: 0.5rem 0;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Dynamic Progress Bar Container */
+        .progress-bar-container {
+            width: 100%;
+            background: hsla(217, 32%, 25%, 0.3);
+            border-radius: 8px;
+            height: 8px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Control Panel Filters */
+        .controls-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(var(--glass-blur));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: hsla(38, 20%, 90%, 0.65);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .search-input {
+            background: hsla(38, 20%, 90%, 0.45);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            width: 250px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .elective-select {
+            background: hsla(38, 20%, 90%, 0.75);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .elective-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Matrix Study Table Styles */
+        .table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            overflow-x: auto;
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: hsla(38, 25%, 88%, 0.85);
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            font-size: 0.92rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: hsla(38, 25%, 92%, 0.5);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-abm { background: hsla(210, 100%, 50%, 0.12); color: hsl(210, 100%, 70%); border: 1px solid hsla(210, 100%, 50%, 0.3); }
+        .badge-bfm { background: hsla(263, 90%, 51%, 0.12); color: hsl(263, 90%, 75%); border: 1px solid hsla(263, 90%, 51%, 0.3); }
+        .badge-abfm { background: hsla(28, 100%, 50%, 0.12); color: hsl(28, 100%, 70%); border: 1px solid hsla(28, 100%, 50%, 0.3); }
+        .badge-brbl { background: hsla(160, 100%, 40%, 0.12); color: hsl(160, 100%, 65%); border: 1px solid hsla(160, 100%, 40%, 0.3); }
+        .badge-elective { background: hsla(335, 100%, 50%, 0.12); color: hsl(335, 100%, 70%); border: 1px solid hsla(335, 100%, 50%, 0.3); }
+
+        .module-title {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .module-id {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Coverage details */
+        .coverage-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .coverage-list li {
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Action Buttons / Links */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: hsla(217, 32%, 25%, 0.3);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-link:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .btn-link.youtube {
+            background: hsla(0, 100%, 50%, 0.05);
+        }
+
+        .btn-link.youtube:hover {
+            background: hsla(0, 100%, 50%, 0.12);
+            border-color: hsl(0, 100%, 50%);
+            color: hsl(0, 100%, 70%);
+            box-shadow: 0 0 10px hsla(0, 100%, 50%, 0.2);
+        }
+
+        .link-icon {
+            font-size: 1rem;
+        }
+
+        /* Custom Checkbox */
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 2rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0.1rem;
+            left: 0;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: hsla(38, 20%, 88%, 0.8);
+            border: 2px solid var(--bg-card-border);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .checkbox-container:hover input ~ .checkmark {
+            border-color: var(--primary);
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .checkmark::after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked ~ .checkmark::after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark::after {
+            left: 5px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .completed-text {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .checkbox-container input:checked ~ .completed-text {
+            color: var(--accent);
+        }
+
+        /* Mock Interview Styles */
+        .interview-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .interview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .examiner-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .examiner-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .examiner-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .examiner-status {
+            font-size: 0.75rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .question-box {
+            background: hsla(38, 20%, 90%, 0.45);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .question-box::before {
+            content: "Examiner Question";
+            position: absolute;
+            top: -10px;
+            left: 12px;
+            background: var(--bg-card-border);
+            padding: 0.1rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        .interview-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-card {
+            background: hsla(38, 20%, 92%, 0.55);
+            border: 1px solid var(--bg-card-border);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .option-card.success {
+            border-color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .option-letter {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 1px solid var(--bg-card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .option-card.selected .option-letter {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .option-card.success .option-letter {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .interview-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 15px var(--primary-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background: var(--border-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            box-shadow: none;
+        }
+
+        /* History Table Styles */
+        .history-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(var(--glass-blur));
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: hsla(217, 32%, 25%, 0.2);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .history-score {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        /* Feedback box */
+        .feedback-box {
+            background: var(--primary-bg);
+            border: 1px solid var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-size: 0.88rem;
+        }
+
+        /* Print utilities */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .sidebar, .tabs, .controls-card, .logout-btn, th:last-child, td:last-child {
+                display: none !important;
+            }
+            .table-container, table {
+                border: 1px solid #ccc;
+            }
+            th, td {
+                padding: 0.5rem;
+                border-bottom: 1px solid #ccc;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Forms in Auth Panel */
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            background: hsla(217, 32%, 25%, 0.4);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUTHENTICATION DIALOG GATE -->
+    <div id="auth-overlay" style="display:none;">
+        <div class="auth-card">
+            <span style="font-size: 3rem;">🔐</span>
+            <h2 style="font-family: 'Outfit', sans-serif; margin: 1rem 0; font-weight: 800;">CAIIB Study Vault Access</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter credential gateway passwords to access matrix tracker and mock interviews.</p>
+            <div id="auth-error" style="color: hsl(0, 100%, 70%); font-size: 0.85rem; margin-bottom: 1rem; display: none; font-weight: 600;">❌ Incorrect login credentials.</div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="caiib_prep">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="••••••••">
+            </div>
+            
+            <button class="btn" onclick="attemptLogin()" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem;">Verify Credentials</button>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL APPLICATION -->
+    <div class="container" style="display:block;" id="app-container">
+        
+        <header>
+            <div class="header-title-area">
+                <h1>CAIIB Exam Prep Tracker & Study Matrix</h1>
+                <p>EduTap Syllabus & Adda247 Exam Kit Strategy Grid with SQLite Persistence</p>
+                <div style="margin-top: 0.75rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <a href="/reference_materials/CAIIB Syllabus + Imp Topics.pdf" target="_blank" class="btn-link" style="background: var(--primary-bg); border-color: var(--primary); color: var(--primary); padding: 0.5rem 0.9rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+                        📄 View Syllabus & Imp Topics PDF
+                    </a>
+                    <a href="/reference_materials/CAIIB Practice MCQs.pdf" target="_blank" class="btn-link" style="background: var(--primary-bg); border-color: var(--primary); color: var(--primary); padding: 0.5rem 0.9rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+                        📄 View Practice MCQs PDF
+                    </a>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Lock Portal</button>
+        </header>
+
+        <!-- Metrics Overview Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Syllabus Completion</div>
+                <div class="stat-value" id="compPercent">0%</div>
+                <div class="stat-desc" id="compRatio">0 of 0 Completed</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="compProgressFill"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Remaining Study Load</div>
+                <div class="stat-value" id="remainingHours">0 hrs</div>
+                <div class="stat-desc">Estimated remaining study hours</div>
+            </div>
+
+            <div class="stat-card accent">
+                <div class="stat-label">Interview Arena Status</div>
+                <div class="stat-value" id="interviewStatusText">Locked</div>
+                <div class="stat-desc" id="interviewStatusDesc">Complete a subject to unlock mock examiner.</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-matrix" onclick="switchTab('matrix')">📚 Learning & Study Matrix</button>
+            <button class="tab-btn" id="tab-interview" onclick="switchTab('interview')">🎙️ Dynamic Mock Interview Arena</button>
+        </div>
+
+        <!-- TAB CONTENT: STUDY MATRIX -->
+        <div id="content-matrix" class="tab-content-panel">
+            
+            <!-- Filter Actions Panel -->
+            <div class="controls-card">
+                <div class="filter-group">
+                    <span style="font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Filter Paper:</span>
+                    <button class="filter-btn active" onclick="filterSubject('ALL')">All Subjects</button>
+                    <button class="filter-btn" onclick="filterSubject('ABM')">ABM</button>
+                    <button class="filter-btn" onclick="filterSubject('BFM')">BFM</button>
+                    <button class="filter-btn" onclick="filterSubject('ABFM')">ABFM</button>
+                    <button class="filter-btn" onclick="filterSubject('BRBL')">BRBL</button>
+                    <button class="filter-btn" onclick="filterSubject('ELECTIVE')">Chosen Elective</button>
+                </div>
+
+                <div class="filter-group">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search topics & keywords..." onkeyup="searchMatrix()">
+                    <select id="electiveSelect" class="elective-select" onchange="changeElective()">
+                        <option value="rural">Elective: Rural Banking</option>
+                        <option value="hrm" selected>Elective: Human Resources Management</option>
+                        <option value="it">Elective: IT & Digital Banking</option>
+                        <option value="risk">Elective: Risk Management</option>
+                        <option value="central">Elective: Central Banking</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Matrix Grid Table -->
+            <div class="table-container">
+                <table id="matrixTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 140px;">Subject</th>
+                            <th style="width: 260px;">Module / Topic</th>
+                            <th>Detailed Syllabus & Key Focus Items</th>
+                            <th style="width: 130px; text-align: center;">Read</th>
+                            <th style="width: 130px; text-align: center;">Video Reference</th>
+                            <th style="width: 140px; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixTableBody">
+                        <!-- Injected via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- TAB CONTENT: MOCK INTERVIEW -->
+        <div id="content-interview" class="tab-content-panel" style="display:none;">
+            
+            <div class="interview-wrapper">
+                
+                <!-- Main Interview Area -->
+                <div class="interview-card">
+                    
+                    <div class="examiner-header">
+                        <div class="examiner-avatar">👨‍💼</div>
+                        <div>
+                            <div class="examiner-name">Chief Examiner (Macmillan Specialist)</div>
+                            <div class="examiner-status">
+                                <span style="font-size:0.75rem;">●</span> Active Examination Session
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="interview-intro-state">
+                        <h3 style="margin-bottom:1rem; font-family:'Outfit', sans-serif;">IIBF Viva & Mock Interview Prep</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                            Test your conceptual knowledge. Complete at least one CAIIB paper to achieve optimal results. Retrying mock interviews multiple times will assist you in mastering the course structure.
+                        </p>
+                        
+                        <div class="form-group" style="max-width:320px; margin-bottom:1.5rem;">
+                            <label for="interviewSubjectSelect">Select Examination Subject</label>
+                            <select id="interviewSubjectSelect" class="elective-select" style="width:100%;">
+                                <option value="ABM">Advanced Bank Management (ABM)</option>
+                                <option value="BFM">Bank Financial Management (BFM)</option>
+                                <option value="ABFM">Advanced Business & Financial Management (ABFM)</option>
+                                <option value="BRBL">Banking Regulations & Business Laws (BRBL)</option>
+                                <option value="ELECTIVE">Active Chosen Elective</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="max-width:320px; margin-bottom:1.5rem;">
+                            <label for="interviewModuleSelect">Select Module</label>
+                            <select id="interviewModuleSelect" class="elective-select" style="width:100%;">
+                                <option value="ALL">All Modules</option>
+                                <option value="Module A">Module A</option>
+                                <option value="Module B">Module B</option>
+                                <option value="Module C">Module C</option>
+                                <option value="Module D">Module D</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn" onclick="startInterview()">Start Mock Viva Session</button>
+                    </div>
+
+                    <div id="interview-active-state" style="display:none;">
+                        
+                        <!-- Dynamic Progress Text -->
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted);">
+                            <span id="interviewSubjectLabel">SUBJECT: ABM</span>
+                            <span id="interviewTimer" style="color: hsl(0, 75%, 45%); font-weight:700; background: hsla(0, 75%, 45%, 0.1); padding: 0.2rem 0.5rem; border-radius: 4px;">Time Remaining: 25:00</span>
+                            <span id="interviewQuestionProgress">Question 1 of 25</span>
+                        </div>
+
+                        <!-- Question Box -->
+                        <div class="question-box" id="interviewQuestionText">
+                            <!-- Question injected -->
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div class="feedback-box" id="interviewFeedbackBox">
+                            <!-- Injected -->
+                        </div>
+
+                        <!-- Options wrapper -->
+                        <div class="interview-options" id="interviewOptionsContainer">
+                            <!-- Options injected -->
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="interview-controls">
+                            <button class="btn btn-outline" onclick="exitInterview()">Cancel Session</button>
+                            <div style="display:flex; gap:0.5rem;">
+                                <button class="btn btn-outline" id="btnPrevQuestion" onclick="prevInterviewQuestion()" disabled>Previous</button>
+                                <button class="btn" id="btnNextQuestion" onclick="nextInterviewQuestion()" disabled>Next</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="interview-result-state" style="display:none;">
+                        <h3 style="margin-bottom:1rem; font-family:'Outfit', sans-serif; text-align:center;" id="interviewResultTitle">Session Completed</h3>
+                        <div style="text-align:center; margin-bottom:2rem;">
+                            <span style="font-size:4rem;" id="resultEmoji">🏆</span>
+                            <div style="font-size:3rem; font-weight:800; font-family:'Outfit', sans-serif; color:var(--accent); margin:0.5rem 0;" id="interviewScoreDisplay">5 / 5</div>
+                            <p style="color:var(--text-muted);" id="interviewResultDesc">Outstanding! You have completed the subject test with excellent responses.</p>
+                        </div>
+
+                        <div style="display:flex; gap:1rem; justify-content:center; margin-bottom: 2rem;">
+                            <button class="btn btn-outline" onclick="exitInterview()">Back to Hub</button>
+                            <button class="btn" onclick="restartInterview()">Retry Subject</button>
+                        </div>
+
+                        <!-- Detailed Question Review Section -->
+                        <div id="interviewReviewArea" style="border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                            <h4 style="font-family:'Outfit', sans-serif; margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                📝 Detailed Answer Key & Review
+                            </h4>
+                            <div id="interviewReviewQuestions" style="display:flex; flex-direction:column; gap:1.25rem; max-height:450px; overflow-y:auto; padding-right:0.5rem;">
+                                <!-- Review items injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- History panel -->
+                <div class="history-card">
+                    <h3 style="font-family:'Outfit', sans-serif; margin-bottom:1rem; font-size:1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">📊 Interview Scores History</h3>
+                    <div class="history-list" id="interviewHistoryList">
+                        <!-- History injected -->
+                        <p style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding-top:2rem;">No interview records. Start a session to log scores.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Syllabus Data & Main JS Logic -->
+    <script src='syllabus.js'></script>
+    <script src='questions.js'></script>
+    <script>
+        // COMPULSORY AND ELECTIVE DATABASES
+        
+
+        // MOCK INTERVIEW QUESTIONS DATABASE
+        
+
+        // STATE MANAGEMENT VARIABLES
+        let currentSubjectFilter = 'ALL';
+        let activeElective = 'hrm';
+        let completedTopics = {}; // Map of topic_id -> boolean
+        let activeTab = 'matrix';
+
+        // Mock Interview active state variables
+        let interviewSubject = 'ABM';
+        let interviewQuestions = [];
+        let currentQuestionIndex = 0;
+        let selectedOptionIndex = null;
+        let interviewScore = 0;
+        let interviewHistory = [];
+        let userAnswers = [];
+        let timerInterval = null;
+        let timeRemaining = 0;
+
+        // LOAD ON STARTUP
+        window.onload = function() {
+            // Bypass auth state - direct login
+            document.getElementById('auth-overlay').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+            loadData();
+        };
+
+        // LOGIN SYSTEM
+        function attemptLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if (user === 'caiib_prep' && pass === 'Pass_June2026!') {
+                localStorage.setItem('caiib_logged_in', 'true');
+                document.getElementById('auth-overlay').style.display = 'none';
+                document.getElementById('app-container').style.display = 'block';
+                loadData();
+            } else {
+                document.getElementById('auth-error').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            // Logout disabled, redirect to app
+            document.getElementById('auth-overlay').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+        }
+
+        // LOAD LOCAL DATABASE STATE
+        function loadData() {
+            // Load completions
+            const savedCompletions = localStorage.getItem('caiib_completions');
+            if (savedCompletions) {
+                completedTopics = JSON.parse(savedCompletions);
+            }
+            
+            // Load elective preference
+            const savedElective = localStorage.getItem('caiib_active_elective');
+            if (savedElective) {
+                activeElective = savedElective;
+                document.getElementById('electiveSelect').value = activeElective;
+            }
+
+            // Load interview history
+            const savedHistory = localStorage.getItem('caiib_interview_history');
+            if (savedHistory) {
+                interviewHistory = JSON.parse(savedHistory);
+            }
+
+            renderMatrixTable();
+            updateDashboardMetrics();
+            renderInterviewHistory();
+        }
+
+        // COMPILE DYNAMIC MATRIX DATA
+        function getCombinedMatrix() {
+            const electiveItems = electivesData[activeElective] || [];
+            return [...rawSyllabusData, ...electiveItems];
+        }
+
+        // RENDER STUDY MATRIX TABLE
+        function renderMatrixTable() {
+            const tbody = document.getElementById('matrixTableBody');
+            tbody.innerHTML = '';
+            
+            const matrixData = getCombinedMatrix();
+            const query = document.getElementById('searchInput').value.toLowerCase();
+
+            matrixData.forEach((item, index) => {
+                const topicId = `${item.subject}_${item.module}_${item.topic.replace(/\s+/g, '')}`;
+                
+                // Subject category checks
+                if (currentSubjectFilter !== 'ALL') {
+                    if (currentSubjectFilter === 'ELECTIVE' && item.subject !== 'ELECTIVE') return;
+                    if (currentSubjectFilter !== 'ELECTIVE' && item.subject !== currentSubjectFilter) return;
+                }
+
+                // Search query filter
+                if (query) {
+                    const textContent = `${item.subjectName} ${item.module} ${item.topic} ${item.coverage.join(' ')}`.toLowerCase();
+                    if (!textContent.includes(query)) return;
+                }
+
+                // Generate table row
+                const tr = document.createElement('tr');
+                
+                // Badges selector
+                let badgeClass = 'badge-abm';
+                if (item.subject === 'BFM') badgeClass = 'badge-bfm';
+                else if (item.subject === 'ABFM') badgeClass = 'badge-abfm';
+                else if (item.subject === 'BRBL') badgeClass = 'badge-brbl';
+                else if (item.subject === 'ELECTIVE') badgeClass = 'badge-elective';
+
+                const subjectLabel = item.subject === 'ELECTIVE' ? activeElective.toUpperCase() : item.subject;
+
+                // Build coverage items with individual checkboxes
+                let coverageLi = '';
+                let completedSubCount = 0;
+                item.coverage.forEach((cov, subIdx) => {
+                    const subTopicId = `${topicId}_${subIdx}`;
+                    const isSubChecked = completedTopics[subTopicId] ? 'checked' : '';
+                    if (completedTopics[subTopicId]) {
+                        completedSubCount++;
+                    }
+                    coverageLi += `
+                        <li style="margin-bottom: 0.45rem; list-style: none;">
+                            <label class="checkbox-container" style="padding-left: 1.75rem; font-size: 0.88rem;">
+                                <input type="checkbox" id="check_${subTopicId}" onchange="toggleSubTopic('${subTopicId}', '${topicId}', ${item.coverage.length})" ${isSubChecked}>
+                                <span class="checkmark" style="top: 0.15rem; height: 1.1rem; width: 1.1rem;"></span>
+                                <span class="completed-text">${cov}</span>
+                            </label>
+                        </li>
+                    `;
+                });
+
+                // Calculate module percentage progress
+                const totalSub = item.coverage.length;
+                const localPercent = totalSub > 0 ? Math.round((completedSubCount / totalSub) * 100) : 0;
+
+                // Generate reference query parameters based on defined syllabus and key focus items
+                const subLabel = item.subject === 'ELECTIVE' ? activeElective.toUpperCase() : item.subject;
+                const cleanTopic = encodeURIComponent(`CAIIB ${subLabel} ${item.module} ${item.topic}`).replace(/%20/g, '+');
+                const readLink = `https://www.google.com/search?q=${cleanTopic}`;
+                const videoLink = `https://www.youtube.com/results?search_query=${cleanTopic}`;
+
+                tr.innerHTML = `
+                    <td><span class="badge ${badgeClass}">${subjectLabel}</span></td>
+                    <td>
+                        <div class="module-title">${item.topic}</div>
+                        <div class="module-id">${item.module}</div>
+                    </td>
+                    <td>
+                        <ul class="coverage-list" style="padding-left: 0; margin-left: 0;">${coverageLi}</ul>
+                    </td>
+                    <td style="text-align: center;">
+                        <a href="${readLink}" target="_blank" class="btn-link">
+                            <span class="link-icon">📖</span> Read
+                        </a>
+                    </td>
+                    <td style="text-align: center;">
+                        <a href="${videoLink}" target="_blank" class="btn-link youtube">
+                            <span class="link-icon">▶️</span> Playlists
+                        </a>
+                    </td>
+                    <td style="text-align: center; vertical-align: middle;">
+                        <div style="font-weight: 700; color: var(--text-main); font-size: 0.85rem;" id="progress_text_${topicId}">${localPercent}%</div>
+                        <div class="progress-bar-container" style="height: 6px; margin-top: 0.25rem;">
+                            <div class="progress-bar-fill" id="progress_fill_${topicId}" style="width: ${localPercent}%;"></div>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // SAVE COMPLETED SUB-TOPIC STATE
+        function toggleSubTopic(subTopicId, parentTopicId, totalSubCount) {
+            const checkbox = document.getElementById(`check_${subTopicId}`);
+            if (checkbox.checked) {
+                completedTopics[subTopicId] = true;
+            } else {
+                delete completedTopics[subTopicId];
+            }
+            localStorage.setItem('caiib_completions', JSON.stringify(completedTopics));
+
+            // Update local module percentage dynamically
+            let completedSubCount = 0;
+            for (let i = 0; i < totalSubCount; i++) {
+                if (completedTopics[`${parentTopicId}_${i}`]) {
+                    completedSubCount++;
+                }
+            }
+            const localPercent = totalSubCount > 0 ? Math.round((completedSubCount / totalSubCount) * 100) : 0;
+            document.getElementById(`progress_text_${parentTopicId}`).innerText = `${localPercent}%`;
+            document.getElementById(`progress_fill_${parentTopicId}`).style.width = `${localPercent}%`;
+
+            updateDashboardMetrics();
+        }
+
+        // UPDATE METRIC STATE LOGIC
+        function updateDashboardMetrics() {
+            const matrixData = getCombinedMatrix();
+            
+            let totalSubtopics = 0;
+            let completedSubtopics = 0;
+            let remainingHrs = 0;
+
+            matrixData.forEach(item => {
+                const topicId = `${item.subject}_${item.module}_${item.topic.replace(/\s+/g, '')}`;
+                const rowHours = item.hours || 8;
+                let completedRowSub = 0;
+
+                item.coverage.forEach((cov, subIdx) => {
+                    totalSubtopics++;
+                    const subTopicId = `${topicId}_${subIdx}`;
+                    if (completedTopics[subTopicId]) {
+                        completedSubtopics++;
+                        completedRowSub++;
+                    }
+                });
+
+                // Calculate remaining hours proportionally
+                const incompleteRatio = (item.coverage.length - completedRowSub) / item.coverage.length;
+                remainingHrs += incompleteRatio * rowHours;
+            });
+
+            // Calculate percentage
+            const percent = totalSubtopics > 0 ? Math.round((completedSubtopics / totalSubtopics) * 100) : 0;
+            
+            document.getElementById('compPercent').innerText = `${percent}%`;
+            document.getElementById('compRatio').innerText = `${completedSubtopics} of ${totalSubtopics} Topics Completed`;
+            document.getElementById('compProgressFill').style.width = `${percent}%`;
+            document.getElementById('remainingHours').innerText = `${Math.round(remainingHrs)} hrs`;
+
+            // Check if any subject is fully completed to unlock the Mock Interview tab
+            const subjects = ['ABM', 'BFM', 'ABFM', 'BRBL', 'ELECTIVE'];
+            let unlockedAny = false;
+
+            subjects.forEach(sub => {
+                const subTopics = matrixData.filter(i => i.subject === sub);
+                if (subTopics.length > 0) {
+                    const subCompleted = subTopics.every(i => {
+                        const rowTopicId = `${i.subject}_${i.module}_${i.topic.replace(/\s+/g, '')}`;
+                        return i.coverage.every((c, idx) => completedTopics[`${rowTopicId}_${idx}`] === true);
+                    });
+                    if (subCompleted) {
+                        unlockedAny = true;
+                    }
+                }
+            });
+
+            const statusText = document.getElementById('interviewStatusText');
+            const statusDesc = document.getElementById('interviewStatusDesc');
+
+            if (unlockedAny) {
+                statusText.innerText = 'Unlocked';
+                statusText.style.color = 'var(--accent)';
+                statusDesc.innerText = 'Examiner is ready for viva sessions!';
+            } else {
+                statusText.innerText = 'Pending';
+                statusText.style.color = 'var(--text-muted)';
+                statusDesc.innerText = 'Complete any paper to unlock mock exam grading.';
+            }
+        }
+
+        // DYNAMIC FILTER TRIGGER
+        function filterSubject(subject) {
+            currentSubjectFilter = subject;
+            
+            // Toggle active classes on tabs
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderMatrixTable();
+        }
+
+        // ELECTIVE PREFERENCE ALTERATION
+        function changeElective() {
+            activeElective = document.getElementById('electiveSelect').value;
+            localStorage.setItem('caiib_active_elective', activeElective);
+            
+            renderMatrixTable();
+            updateDashboardMetrics();
+        }
+
+        // SEARCH TRIGGER
+        function searchMatrix() {
+            renderMatrixTable();
+        }
+
+        // SWITCH ACTIVE PANELS
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`tab-${tab}`).classList.add('active');
+
+            if (tab === 'matrix') {
+                document.getElementById('content-matrix').style.display = 'block';
+                document.getElementById('content-interview').style.display = 'none';
+            } else {
+                document.getElementById('content-matrix').style.display = 'none';
+                document.getElementById('content-interview').style.display = 'block';
+            }
+        }
+
+        // --- MOCK INTERVIEW CORE LOGIC ---
+        function startInterview() {
+            const subj = document.getElementById('interviewSubjectSelect').value;
+            const mod = document.getElementById('interviewModuleSelect').value;
+            interviewSubject = subj;
+            
+            let rawQuestions = mockQuestionsData[subj] || mockQuestionsData['ELECTIVE'];
+            if (mod !== 'ALL') {
+                rawQuestions = rawQuestions.filter(q => q.module === mod);
+            }
+
+            if (!rawQuestions || rawQuestions.length === 0) {
+                alert("No questions available for this module. Please select 'All Modules'.");
+                return;
+            }
+            
+            // Determine quiz length based on selection: 100 for all modules, 25 for a single module
+            const targetLength = mod === 'ALL' ? 100 : 25;
+            const quizLength = Math.min(rawQuestions.length, targetLength);
+            interviewQuestions = JSON.parse(JSON.stringify(rawQuestions));
+            interviewQuestions = interviewQuestions.sort(() => 0.5 - Math.random()).slice(0, quizLength);
+            currentQuestionIndex = 0;
+            interviewScore = 0;
+            userAnswers = Array(interviewQuestions.length).fill(null);
+
+            document.getElementById('interview-intro-state').style.display = 'none';
+            document.getElementById('interview-active-state').style.display = 'block';
+            document.getElementById('interview-result-state').style.display = 'none';
+            
+            const displaySubj = subj === 'ELECTIVE' ? activeElective.toUpperCase() : subj;
+            document.getElementById('interviewSubjectLabel').innerText = `SUBJECT: ${displaySubj}`;
+
+            // Initialize countdown timer (1 minute per question)
+            timeRemaining = quizLength * 60;
+            const initialMinutes = Math.floor(timeRemaining / 60);
+            document.getElementById('interviewTimer').innerText = `Time Remaining: ${initialMinutes}:00`;
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up! Submitting your viva session.");
+                    showInterviewResult();
+                } else {
+                    const minutes = Math.floor(timeRemaining / 60);
+                    const seconds = timeRemaining % 60;
+                    document.getElementById('interviewTimer').innerText = `Time Remaining: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+
+            renderInterviewQuestion();
+        }
+
+        function renderInterviewQuestion() {
+            if (currentQuestionIndex >= interviewQuestions.length) {
+                showInterviewResult();
+                return;
+            }
+
+            document.getElementById('interviewQuestionProgress').innerText = `Question ${currentQuestionIndex + 1} of ${interviewQuestions.length}`;
+            
+            const q = interviewQuestions[currentQuestionIndex];
+            document.getElementById('interviewQuestionText').innerText = q.question;
+
+            const container = document.getElementById('interviewOptionsContainer');
+            container.innerHTML = '';
+
+            const selectedIdx = userAnswers[currentQuestionIndex];
+            const feedbackBox = document.getElementById('interviewFeedbackBox');
+
+            q.options.forEach((opt, idx) => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                if (selectedIdx === idx) {
+                    card.classList.add('selected');
+                    if (opt.score === 10) {
+                        card.classList.add('success');
+                    }
+                }
+                card.onclick = () => selectOption(idx);
+                card.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                    <div>${opt.text}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Restore previous feedback state if already answered
+            if (selectedIdx !== null) {
+                const opt = q.options[selectedIdx];
+                feedbackBox.style.display = 'block';
+                feedbackBox.innerHTML = `<strong>Examiner Feedback:</strong> ${opt.feedback}`;
+                document.getElementById('btnNextQuestion').disabled = false;
+            } else {
+                feedbackBox.style.display = 'none';
+                document.getElementById('btnNextQuestion').disabled = true;
+            }
+
+            // Update navigation button texts and active states
+            document.getElementById('btnPrevQuestion').disabled = (currentQuestionIndex === 0);
+            
+            const nextBtn = document.getElementById('btnNextQuestion');
+            if (currentQuestionIndex === interviewQuestions.length - 1) {
+                nextBtn.innerText = 'Finish & Grade';
+            } else {
+                nextBtn.innerText = 'Next';
+            }
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            
+            const container = document.getElementById('interviewOptionsContainer');
+            const cards = container.querySelectorAll('.option-card');
+            
+            cards.forEach((card, idx) => {
+                card.classList.remove('selected', 'success');
+                if (idx === index) {
+                    card.classList.add('selected');
+                }
+            });
+
+            // Reveal examiner feedback dynamically
+            const q = interviewQuestions[currentQuestionIndex];
+            const opt = q.options[index];
+            
+            const feedbackBox = document.getElementById('interviewFeedbackBox');
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `<strong>Examiner Feedback:</strong> ${opt.feedback}`;
+
+            if (opt.score === 10) {
+                cards[index].classList.add('success');
+            }
+
+            document.getElementById('btnNextQuestion').disabled = false;
+        }
+
+        function prevInterviewQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderInterviewQuestion();
+            }
+        }
+
+        function nextInterviewQuestion() {
+            if (currentQuestionIndex === interviewQuestions.length - 1) {
+                showInterviewResult();
+            } else {
+                currentQuestionIndex++;
+                renderInterviewQuestion();
+            }
+        }
+
+        function showInterviewResult() {
+            clearInterval(timerInterval); // Stop countdown timer
+            
+            document.getElementById('interview-active-state').style.display = 'none';
+            document.getElementById('interview-result-state').style.display = 'block';
+
+            // Calculate score based on user answers
+            interviewScore = userAnswers.reduce((sum, optIdx, qIdx) => {
+                if (optIdx === null) return sum;
+                return sum + interviewQuestions[qIdx].options[optIdx].score;
+            }, 0);
+
+            const maxScore = interviewQuestions.length * 10;
+            document.getElementById('interviewScoreDisplay').innerText = `${interviewScore} / ${maxScore}`;
+
+            const desc = document.getElementById('interviewResultDesc');
+            const emoji = document.getElementById('resultEmoji');
+            
+            const pct = (interviewScore / maxScore) * 100;
+            if (pct >= 80) {
+                emoji.innerText = '🏆';
+                desc.innerText = 'Outstanding Performance! You have demonstrated master-level banking comprehension. Examiner has qualified your viva.';
+            } else if (pct >= 50) {
+                emoji.innerText = '👍';
+                desc.innerText = 'Satisfactory response. Review reference textbooks and repeat the viva to achieve expert grades.';
+            } else {
+                emoji.innerText = '⚠️';
+                desc.innerText = 'Syllabus retention is low. Go through the reading links and play lists again to clear your concepts.';
+            }
+
+            // Log attempt
+            const attempt = {
+                subject: interviewSubject === 'ELECTIVE' ? activeElective.toUpperCase() : interviewSubject,
+                score: interviewScore,
+                total: maxScore,
+                timestamp: new Date().toLocaleString()
+            };
+
+            interviewHistory.unshift(attempt);
+            localStorage.setItem('caiib_interview_history', JSON.stringify(interviewHistory));
+
+            renderInterviewHistory();
+            renderQuestionReview();
+        }
+
+        function renderQuestionReview() {
+            const reviewContainer = document.getElementById('interviewReviewQuestions');
+            reviewContainer.innerHTML = '';
+
+            interviewQuestions.forEach((q, qIdx) => {
+                const userSelectedIdx = userAnswers[qIdx];
+                const correctIdx = q.options.findIndex(opt => opt.score === 10);
+                const isCorrect = userSelectedIdx === correctIdx;
+
+                const qCard = document.createElement('div');
+                qCard.style.background = 'hsla(38, 20%, 93%, 0.6)';
+                qCard.style.border = '1px solid var(--bg-card-border)';
+                qCard.style.borderRadius = '8px';
+                qCard.style.padding = '1rem';
+                qCard.style.display = 'flex';
+                qCard.style.flexDirection = 'column';
+                qCard.style.gap = '0.5rem';
+
+                let optionsHtml = '';
+                q.options.forEach((opt, oIdx) => {
+                    let optClass = '';
+                    let labelIndicator = '';
+
+                    if (oIdx === correctIdx) {
+                        // Correct option is always green
+                        optClass = 'background: hsla(135, 45%, 32%, 0.15); border: 1px solid hsl(135, 45%, 32%); color: var(--text-main); font-weight: 600;';
+                        labelIndicator = ' <span style="color: hsl(135, 45%, 32%); font-size: 0.8rem; font-weight:700;">[Correct Answer]</span>';
+                    } else if (oIdx === userSelectedIdx && !isCorrect) {
+                        // User selected wrong option is red
+                        optClass = 'background: hsla(0, 75%, 45%, 0.1); border: 1px solid hsl(0, 75%, 45%); color: var(--text-main);';
+                        labelIndicator = ' <span style="color: hsl(0, 75%, 45%); font-size: 0.8rem; font-weight:700;">[Your Answer]</span>';
+                    } else {
+                        optClass = 'background: white; border: 1px solid var(--bg-card-border); color: var(--text-muted);';
+                    }
+
+                    optionsHtml += `
+                        <div style="padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; ${optClass}">
+                            <div><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt.text}</div>
+                            <div>${labelIndicator}</div>
+                        </div>
+                    `;
+                });
+
+                const resultBadgeColor = isCorrect ? 'color: var(--accent); font-weight: 700;' : 'color: hsl(0, 75%, 45%); font-weight: 700;';
+                const resultBadgeText = isCorrect ? '✓ Correct' : '✗ Incorrect';
+
+                qCard.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.25rem;">
+                        <span style="font-size: 0.75rem; font-weight:700; text-transform: uppercase; color: var(--text-muted);">${q.module || 'Syllabus Core'}</span>
+                        <span style="${resultBadgeColor}">${resultBadgeText}</span>
+                    </div>
+                    <div style="font-weight: 600; font-size: 0.92rem; margin-bottom: 0.5rem;">Q${qIdx + 1}: ${q.question}</div>
+                    <div style="display:flex; flex-direction:column; gap:0.4rem; margin-bottom: 0.5rem;">
+                        ${optionsHtml}
+                    </div>
+                    <div style="font-size: 0.85rem; background: white; padding: 0.75rem; border-radius: 6px; border: 1px solid var(--bg-card-border);">
+                        <strong>Explanation:</strong> ${q.options[correctIdx].feedback || q.options[correctIdx].text}
+                    </div>
+                `;
+
+                reviewContainer.appendChild(qCard);
+            });
+        }
+
+        function renderInterviewHistory() {
+            const list = document.getElementById('interviewHistoryList');
+            if (interviewHistory.length === 0) {
+                list.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding-top:2rem;">No interview records. Start a session to log scores.</p>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            interviewHistory.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'history-item';
+                card.innerHTML = `
+                    <div>
+                        <div style="font-weight:700;">Subject: ${item.subject}</div>
+                        <div style="font-size:0.7rem; color:var(--text-muted);">${item.timestamp}</div>
+                    </div>
+                    <div class="history-score">${item.score} / ${item.total}</div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function exitInterview() {
+            clearInterval(timerInterval); // Stop countdown timer
+            document.getElementById('interview-intro-state').style.display = 'block';
+            document.getElementById('interview-active-state').style.display = 'none';
+            document.getElementById('interview-result-state').style.display = 'none';
+        }
+
+        function restartInterview() {
+            startInterview();
+        }
+    </script>
+</body>
+</html>

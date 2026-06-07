@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAIIB Exam Prep Tracker & Study Matrix</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS variables for a curated HSL color palette */
+        :root {
+            --bg-dark: hsl(222, 47%, 11%);
+            --bg-card: hsla(223, 47%, 16%, 0.8);
+            --bg-card-border: hsla(217, 32%, 25%, 0.45);
+            --primary: hsl(210, 100%, 50%); /* Electric Blue */
+            --primary-glow: hsla(210, 100%, 50%, 0.15);
+            --primary-bg: hsla(210, 100%, 50%, 0.1);
+            --secondary: hsl(263, 90%, 51%); /* Cyber Purple */
+            --secondary-bg: hsla(263, 90%, 51%, 0.1);
+            --accent: hsl(142, 71%, 45%); /* Emerald Green */
+            --accent-bg: hsla(142, 71%, 45%, 0.15);
+            --text-main: hsl(210, 40%, 96%);
+            --text-muted: hsl(215, 20%, 65%);
+            --border-color: hsla(217, 32%, 25%, 0.5);
+            --glass-blur: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Global Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(210,100%,10%,0.2) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(263,80%,10%,0.15) 0, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+
+        /* Authentication Page Overlay */
+        #auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at center, hsla(210, 100%, 20%, 0.2) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: var(--transition);
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(var(--glass-blur));
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Global Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title-area h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-main) 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid hsla(0, 72%, 50%, 0.4);
+            color: hsl(0, 100%, 70%);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: hsl(0, 72%, 50%);
+            color: white;
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+        }
+
+        /* Dashboard Overview Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(var(--glass-blur));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 150, 255, 0.15);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-card.accent::before {
+            background: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            margin: 0.5rem 0;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Dynamic Progress Bar Container */
+        .progress-bar-container {
+            width: 100%;
+            background: hsla(217, 32%, 25%, 0.3);
+            border-radius: 8px;
+            height: 8px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Control Panel Filters */
+        .controls-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(var(--glass-blur));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: hsla(217, 32%, 25%, 0.35);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .search-input {
+            background: hsla(217, 32%, 25%, 0.25);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            width: 250px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .elective-select {
+            background: hsla(222, 47%, 11%, 0.8);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .elective-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Matrix Study Table Styles */
+        .table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            overflow-x: auto;
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: hsla(217, 32%, 18%, 0.8);
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            font-size: 0.92rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: hsla(217, 32%, 25%, 0.15);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-abm { background: hsla(210, 100%, 50%, 0.12); color: hsl(210, 100%, 70%); border: 1px solid hsla(210, 100%, 50%, 0.3); }
+        .badge-bfm { background: hsla(263, 90%, 51%, 0.12); color: hsl(263, 90%, 75%); border: 1px solid hsla(263, 90%, 51%, 0.3); }
+        .badge-abfm { background: hsla(28, 100%, 50%, 0.12); color: hsl(28, 100%, 70%); border: 1px solid hsla(28, 100%, 50%, 0.3); }
+        .badge-brbl { background: hsla(160, 100%, 40%, 0.12); color: hsl(160, 100%, 65%); border: 1px solid hsla(160, 100%, 40%, 0.3); }
+        .badge-elective { background: hsla(335, 100%, 50%, 0.12); color: hsl(335, 100%, 70%); border: 1px solid hsla(335, 100%, 50%, 0.3); }
+
+        .module-title {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .module-id {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Coverage details */
+        .coverage-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .coverage-list li {
+            position: relative;
+            padding-left: 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .coverage-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Action Buttons / Links */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: hsla(217, 32%, 25%, 0.3);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-link:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .btn-link.youtube {
+            background: hsla(0, 100%, 50%, 0.05);
+        }
+
+        .btn-link.youtube:hover {
+            background: hsla(0, 100%, 50%, 0.12);
+            border-color: hsl(0, 100%, 50%);
+            color: hsl(0, 100%, 70%);
+            box-shadow: 0 0 10px hsla(0, 100%, 50%, 0.2);
+        }
+
+        .link-icon {
+            font-size: 1rem;
+        }
+
+        /* Custom Checkbox */
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 2rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0.1rem;
+            left: 0;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: hsla(217, 32%, 25%, 0.4);
+            border: 2px solid var(--bg-card-border);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .checkbox-container:hover input ~ .checkmark {
+            border-color: var(--primary);
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .checkmark::after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked ~ .checkmark::after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark::after {
+            left: 5px;
+            top: 1px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .completed-text {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .checkbox-container input:checked ~ .completed-text {
+            color: var(--accent);
+        }
+
+        /* Mock Interview Styles */
+        .interview-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .interview-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .examiner-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .examiner-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .examiner-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .examiner-status {
+            font-size: 0.75rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .question-box {
+            background: hsla(217, 32%, 25%, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .question-box::before {
+            content: "Examiner Question";
+            position: absolute;
+            top: -10px;
+            left: 12px;
+            background: var(--bg-card-border);
+            padding: 0.1rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            color: var(--text-muted);
+        }
+
+        .interview-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-card {
+            background: hsla(217, 32%, 25%, 0.25);
+            border: 1px solid var(--bg-card-border);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .option-card.success {
+            border-color: var(--accent);
+            background: var(--accent-bg);
+        }
+
+        .option-letter {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 1px solid var(--bg-card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .option-card.selected .option-letter {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .option-card.success .option-letter {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .interview-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 15px var(--primary-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background: var(--border-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            box-shadow: none;
+        }
+
+        /* History Table Styles */
+        .history-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(var(--glass-blur));
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: hsla(217, 32%, 25%, 0.2);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .history-score {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        /* Feedback box */
+        .feedback-box {
+            background: var(--primary-bg);
+            border: 1px solid var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-size: 0.88rem;
+        }
+
+        /* Print utilities */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .sidebar, .tabs, .controls-card, .logout-btn, th:last-child, td:last-child {
+                display: none !important;
+            }
+            .table-container, table {
+                border: 1px solid #ccc;
+            }
+            th, td {
+                padding: 0.5rem;
+                border-bottom: 1px solid #ccc;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Forms in Auth Panel */
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            background: hsla(217, 32%, 25%, 0.4);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUTHENTICATION DIALOG GATE -->
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <span style="font-size: 3rem;">🔐</span>
+            <h2 style="font-family: 'Outfit', sans-serif; margin: 1rem 0; font-weight: 800;">CAIIB Study Vault Access</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter credential gateway passwords to access matrix tracker and mock interviews.</p>
+            <div id="auth-error" style="color: hsl(0, 100%, 70%); font-size: 0.85rem; margin-bottom: 1rem; display: none; font-weight: 600;">❌ Incorrect login credentials.</div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="caiib_prep">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="••••••••">
+            </div>
+            
+            <button class="btn" onclick="attemptLogin()" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem;">Verify Credentials</button>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL APPLICATION -->
+    <div class="container" style="display:none;" id="app-container">
+        
+        <header>
+            <div class="header-title-area">
+                <h1>CAIIB Exam Prep Tracker & Study Matrix</h1>
+                <p>EduTap Syllabus & Adda247 Exam Kit Strategy Grid with SQLite Persistence</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Lock Portal</button>
+        </header>
+
+        <!-- Metrics Overview Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Syllabus Completion</div>
+                <div class="stat-value" id="compPercent">0%</div>
+                <div class="stat-desc" id="compRatio">0 of 0 Completed</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="compProgressFill"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Remaining Study Load</div>
+                <div class="stat-value" id="remainingHours">0 hrs</div>
+                <div class="stat-desc">Estimated remaining study hours</div>
+            </div>
+
+            <div class="stat-card accent">
+                <div class="stat-label">Interview Arena Status</div>
+                <div class="stat-value" id="interviewStatusText">Locked</div>
+                <div class="stat-desc" id="interviewStatusDesc">Complete a subject to unlock mock examiner.</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-matrix" onclick="switchTab('matrix')">📚 Learning & Study Matrix</button>
+            <button class="tab-btn" id="tab-interview" onclick="switchTab('interview')">🎙️ Dynamic Mock Interview Arena</button>
+        </div>
+
+        <!-- TAB CONTENT: STUDY MATRIX -->
+        <div id="content-matrix" class="tab-content-panel">
+            
+            <!-- Filter Actions Panel -->
+            <div class="controls-card">
+                <div class="filter-group">
+                    <span style="font-size:0.85rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Filter Paper:</span>
+                    <button class="filter-btn active" onclick="filterSubject('ALL')">All Subjects</button>
+                    <button class="filter-btn" onclick="filterSubject('ABM')">ABM</button>
+                    <button class="filter-btn" onclick="filterSubject('BFM')">BFM</button>
+                    <button class="filter-btn" onclick="filterSubject('ABFM')">ABFM</button>
+                    <button class="filter-btn" onclick="filterSubject('BRBL')">BRBL</button>
+                    <button class="filter-btn" onclick="filterSubject('ELECTIVE')">Chosen Elective</button>
+                </div>
+
+                <div class="filter-group">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search topics & keywords..." onkeyup="searchMatrix()">
+                    <select id="electiveSelect" class="elective-select" onchange="changeElective()">
+                        <option value="rural">Elective: Rural Banking</option>
+                        <option value="hrm" selected>Elective: Human Resources Management</option>
+                        <option value="it">Elective: IT & Digital Banking</option>
+                        <option value="risk">Elective: Risk Management</option>
+                        <option value="central">Elective: Central Banking</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Matrix Grid Table -->
+            <div class="table-container">
+                <table id="matrixTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 140px;">Subject</th>
+                            <th style="width: 260px;">Module / Topic</th>
+                            <th>Detailed Syllabus & Key Focus Items</th>
+                            <th style="width: 130px; text-align: center;">Read</th>
+                            <th style="width: 130px; text-align: center;">Video Reference</th>
+                            <th style="width: 140px; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixTableBody">
+                        <!-- Injected via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- TAB CONTENT: MOCK INTERVIEW -->
+        <div id="content-interview" class="tab-content-panel" style="display:none;">
+            
+            <div class="interview-wrapper">
+                
+                <!-- Main Interview Area -->
+                <div class="interview-card">
+                    
+                    <div class="examiner-header">
+                        <div class="examiner-avatar">👨‍💼</div>
+                        <div>
+                            <div class="examiner-name">Chief Examiner (Macmillan Specialist)</div>
+                            <div class="examiner-status">
+                                <span style="font-size:0.75rem;">●</span> Active Examination Session
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="interview-intro-state">
+                        <h3 style="margin-bottom:1rem; font-family:'Outfit', sans-serif;">IIBF Viva & Mock Interview Prep</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                            Test your conceptual knowledge. Complete at least one CAIIB paper to achieve optimal results. Retrying mock interviews multiple times will assist you in mastering the course structure.
+                        </p>
+                        
+                        <div class="form-group" style="max-width:320px; margin-bottom:1.5rem;">
+                            <label for="interviewSubjectSelect">Select Examination Subject</label>
+                            <select id="interviewSubjectSelect" class="elective-select" style="width:100%;">
+                                <option value="ABM">Advanced Bank Management (ABM)</option>
+                                <option value="BFM">Bank Financial Management (BFM)</option>
+                                <option value="ABFM">Advanced Business & Financial Management (ABFM)</option>
+                                <option value="BRBL">Banking Regulations & Business Laws (BRBL)</option>
+                                <option value="ELECTIVE">Active Chosen Elective</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn" onclick="startInterview()">Start Mock Viva Session</button>
+                    </div>
+
+                    <div id="interview-active-state" style="display:none;">
+                        
+                        <!-- Dynamic Progress Text -->
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; font-size:0.85rem; color:var(--text-muted);">
+                            <span id="interviewSubjectLabel">SUBJECT: ABM</span>
+                            <span id="interviewQuestionProgress">Question 1 of 5</span>
+                        </div>
+
+                        <!-- Question Box -->
+                        <div class="question-box" id="interviewQuestionText">
+                            <!-- Question injected -->
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div class="feedback-box" id="interviewFeedbackBox">
+                            <!-- Injected -->
+                        </div>
+
+                        <!-- Options wrapper -->
+                        <div class="interview-options" id="interviewOptionsContainer">
+                            <!-- Options injected -->
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="interview-controls">
+                            <button class="btn btn-outline" onclick="exitInterview()">Cancel Session</button>
+                            <button class="btn" id="btnNextQuestion" onclick="nextInterviewQuestion()" disabled>Next Question</button>
+                        </div>
+
+                    </div>
+
+                    <div id="interview-result-state" style="display:none;">
+                        <h3 style="margin-bottom:1rem; font-family:'Outfit', sans-serif; text-align:center;" id="interviewResultTitle">Session Completed</h3>
+                        <div style="text-align:center; margin-bottom:2rem;">
+                            <span style="font-size:4rem;" id="resultEmoji">🏆</span>
+                            <div style="font-size:3rem; font-weight:800; font-family:'Outfit', sans-serif; color:var(--accent); margin:0.5rem 0;" id="interviewScoreDisplay">5 / 5</div>
+                            <p style="color:var(--text-muted);" id="interviewResultDesc">Outstanding! You have completed the subject test with excellent responses.</p>
+                        </div>
+
+                        <div style="display:flex; gap:1rem; justify-content:center;">
+                            <button class="btn btn-outline" onclick="exitInterview()">Back to Hub</button>
+                            <button class="btn" onclick="restartInterview()">Retry Subject</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- History panel -->
+                <div class="history-card">
+                    <h3 style="font-family:'Outfit', sans-serif; margin-bottom:1rem; font-size:1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">📊 Interview Scores History</h3>
+                    <div class="history-list" id="interviewHistoryList">
+                        <!-- History injected -->
+                        <p style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding-top:2rem;">No interview records. Start a session to log scores.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Syllabus Data & Main JS Logic -->
+    <script>
+        // COMPULSORY AND ELECTIVE DATABASES
+        const rawSyllabusData = [
+            // Advanced Bank Management (ABM)
+            {
+                subject: 'ABM',
+                subjectName: 'Advanced Bank Management',
+                module: 'Module A',
+                topic: 'Economic Analysis',
+                coverage: [
+                    'Micro and Macroeconomics fundamental differences & banking dependencies',
+                    'Business Cycles: Phases, characteristics & monetary implications',
+                    'Indian Economic Structure & growth metrics',
+                    'Monetary & Fiscal policies, credit cycles & RBI guidelines',
+                    'Global market challenges, trade policies & inflation tracking'
+                ],
+                hours: 10
+            },
+            {
+                subject: 'ABM',
+                subjectName: 'Advanced Bank Management',
+                module: 'Module B',
+                topic: 'Business Mathematics',
+                coverage: [
+                    'Time Value of Money (TVM), interest tables & compounding formulas',
+                    'Sampling & hypothesis testing, central limit theorem',
+                    'Regression & correlation analysis, scatter diagrams & standard error',
+                    'Bond Valuation, YTM calculations & statistics in credit assessment'
+                ],
+                hours: 15
+            },
+            {
+                subject: 'ABM',
+                subjectName: 'Advanced Bank Management',
+                module: 'Module C',
+                topic: 'HRM in Banks',
+                coverage: [
+                    'Performance Management Systems (PMS) in public vs private sector banks',
+                    'Employee Behavior, group dynamics, leadership & change management',
+                    'Training and development methodology (SAT), talent management',
+                    'Strategic Human Resource Development & employee reward structures'
+                ],
+                hours: 8
+            },
+            {
+                subject: 'ABM',
+                subjectName: 'Advanced Bank Management',
+                module: 'Module D',
+                topic: 'Credit Management',
+                coverage: [
+                    'Loan Appraisal process, financial analysis & credit underwriting',
+                    'Working Capital assessment methods (turnover, MPBF)',
+                    'Priority Sector Lending (PSL) rules, targets & direct lending guidelines',
+                    'NPA Management, SARFAESI asset classification, provisioning & recovery'
+                ],
+                hours: 12
+            },
+
+            // Bank Financial Management (BFM)
+            {
+                subject: 'BFM',
+                subjectName: 'Bank Financial Management',
+                module: 'Module A',
+                topic: 'International Banking',
+                coverage: [
+                    'Foreign Exchange business, arithmetic, spot & forward rates',
+                    'NRI Accounts: NRE, FCNR(B), NRO account operations & FEMA rules',
+                    'Letters of Credit (LC), UCP 600 articles & bank trade finance',
+                    'External Commercial Borrowings (ECBs) and foreign investments in India'
+                ],
+                hours: 12
+            },
+            {
+                subject: 'BFM',
+                subjectName: 'Bank Financial Management',
+                module: 'Module B',
+                topic: 'Risk Management',
+                coverage: [
+                    'Credit, Market, Operational, and Liquidity risk frameworks',
+                    'Basel III Capital Adequacy Norms: Pillar 1, 2 & 3 guidelines',
+                    'Risk appetite, assessment matrices & mitigation strategies',
+                    'Liquidity Coverage Ratio (LCR) & Net Stable Funding Ratio (NSFR)'
+                ],
+                hours: 15
+            },
+            {
+                subject: 'BFM',
+                subjectName: 'Bank Financial Management',
+                module: 'Module C',
+                topic: 'Treasury Management',
+                coverage: [
+                    'Money and Capital markets: Instruments, operations & products',
+                    'Derivative Products: Forwards, options, futures & interest rate swaps',
+                    'Investment Banking: Portfolio management & regulatory limits',
+                    'Treasury integration with core business lines & RBI compliance'
+                ],
+                hours: 10
+            },
+            {
+                subject: 'BFM',
+                subjectName: 'Bank Financial Management',
+                module: 'Module D',
+                topic: 'Balance Sheet Management',
+                coverage: [
+                    'Asset-Liability Management (ALM) framework, interest rate sensitive gaps',
+                    'Capital Adequacy calculations, leverage ratio & buffers',
+                    'Profit planning, transfer pricing & balance sheet restructuring'
+                ],
+                hours: 10
+            },
+
+            // Advanced Business and Financial Management (ABFM)
+            {
+                subject: 'ABFM',
+                subjectName: 'Advanced Business & Financial Management',
+                module: 'Module A',
+                topic: 'The Management Process',
+                coverage: [
+                    'Basics of Management: Concepts, functions & evolution theories',
+                    'Organizational Structure, structural frameworks & workflows',
+                    'Planning and Strategic choice, MBO & contingency processes',
+                    'Controlling, feedback systems & management control systems'
+                ],
+                hours: 8
+            },
+            {
+                subject: 'ABFM',
+                subjectName: 'Advanced Business & Financial Management',
+                module: 'Module B',
+                topic: 'Advanced Financial Management',
+                coverage: [
+                    'Capital Budgeting methods (NPV, IRR, PI) under risk & uncertainty',
+                    'Dividend Policy, capital structures, costs of capital',
+                    'Leasing and Factoring: Concepts, operations & structural finance'
+                ],
+                hours: 12
+            },
+            {
+                subject: 'ABFM',
+                subjectName: 'Advanced Business & Financial Management',
+                module: 'Module C',
+                topic: 'Valuation, Mergers & Acquisitions',
+                coverage: [
+                    'Corporate Valuation techniques: DCF, multiples & book value',
+                    'Valuation of shares, intangibles & special situations',
+                    'Regulatory aspects of M&A, cross-border deals & restructuring'
+                ],
+                hours: 12
+            },
+            {
+                subject: 'ABFM',
+                subjectName: 'Advanced Business & Financial Management',
+                module: 'Module D',
+                topic: 'Emerging Business Solutions',
+                coverage: [
+                    'IT in business, digital integrations & platform models',
+                    'FinTech: Payment gateways, peer-to-peer lending & digital assets',
+                    'Business Process Re-engineering (BPR), agile structures',
+                    'Green Banking and sustainable financing frameworks & standards'
+                ],
+                hours: 10
+            },
+
+            // Banking Regulations and Business Laws (BRBL)
+            {
+                subject: 'BRBL',
+                subjectName: 'Banking Regulations & Business Laws',
+                module: 'Module A',
+                topic: 'Regulations',
+                coverage: [
+                    'Reserve Bank of India Act, 1934 & Banking Regulation Act, 1949',
+                    'Role of the regulator, licensing, inspections & winding up rules',
+                    'Non-Banking Financial Companies (NBFCs) scale-based regulations'
+                ],
+                hours: 10
+            },
+            {
+                subject: 'BRBL',
+                subjectName: 'Banking Regulations & Business Laws',
+                module: 'Module B',
+                topic: 'Business Laws',
+                coverage: [
+                    'Indian Contract Act, 1872: Indemnity, guarantee, bailment & pledge',
+                    'Partnership Act, Companies Act 2013 & Transfer of Property Act',
+                    'Sale of Goods Act, conditions & warranties, rights of unpaid seller'
+                ],
+                hours: 12
+            },
+            {
+                subject: 'BRBL',
+                subjectName: 'Banking Regulations & Business Laws',
+                module: 'Module C',
+                topic: 'Securities & Recovery Laws',
+                coverage: [
+                    'SARFAESI Act 2002: Enforcement of security interest & central registry',
+                    'Recovery of Debts and Bankruptcy Act 1993 (DRT), appeals',
+                    'Insolvency and Bankruptcy Code (IBC) 2016, CIRP & liquidation'
+                ],
+                hours: 12
+            },
+            {
+                subject: 'BRBL',
+                subjectName: 'Banking Regulations & Business Laws',
+                module: 'Module D',
+                topic: 'Banking Operations Legal Aspects',
+                coverage: [
+                    'Negotiable Instruments Act, 1881: Protection to bankers & material alteration',
+                    'KYC norms, Prevention of Money Laundering Act (PMLA) 2002',
+                    'Consumer Protection Act 2019, Law of Limitation, RTI & IT Acts'
+                ],
+                hours: 10
+            }
+        ];
+
+        // ELECTIVES DATABASES
+        const electivesData = {
+            rural: [
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Rural Banking',
+                    module: 'Module A',
+                    topic: 'Rural India',
+                    coverage: [
+                        'Demographic and economic features of rural society',
+                        'Infrastructure development & policies for growth'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Rural Banking',
+                    module: 'Module B',
+                    topic: 'Financing Rural Development',
+                    coverage: [
+                        'Financing agricultural & allied activities, MSME & projects',
+                        'Rural financial institutions & regulation frameworks'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Rural Banking',
+                    module: 'Module C',
+                    topic: 'Priority Sector Financing',
+                    coverage: [
+                        'Priority Sector Lending target compliance for Rural Banks',
+                        'Government schemes, microfinance & financial inclusion initiatives'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Rural Banking',
+                    module: 'Module D',
+                    topic: 'Problems & Prospects',
+                    coverage: [
+                        'Emerging trends in rural banking & challenges',
+                        'Technology implementation in microfinance and SHG link networks'
+                    ],
+                    hours: 8
+                }
+            ],
+            hrm: [
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Human Resources Management',
+                    module: 'Module A',
+                    topic: 'Human Resource Management',
+                    coverage: [
+                        'Fundamentals of HRM & Organizational Behaviour in banking',
+                        'Organisational change models & Knowledge Management'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Human Resources Management',
+                    module: 'Module B',
+                    topic: 'Building an HR Strategy',
+                    coverage: [
+                        'HR as a strategic player & CEO-team alignments',
+                        'HR planning (HRP), performance management systems'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Human Resources Management',
+                    module: 'Module C',
+                    topic: 'Motivation & Training',
+                    coverage: [
+                        'Employee motivation theories & learning process',
+                        'Employee development & structured training methodologies'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Human Resources Management',
+                    module: 'Module D',
+                    topic: 'Personnel & Industrial Relations',
+                    coverage: [
+                        'Industrial relations legislation & trade unions in banking',
+                        'Grievance redressal, discipline management & POSH Act'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Human Resources Management',
+                    module: 'Module E',
+                    topic: 'Emerging Scenario in HRM',
+                    coverage: [
+                        'Contemporary employee engagement, hybrid WFH, AI/analytics',
+                        'Corporate governance, ethics & green HRM in banking sector'
+                    ],
+                    hours: 8
+                }
+            ],
+            it: [
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'IT & Digital Banking',
+                    module: 'Module A',
+                    topic: 'Information Technology',
+                    coverage: [
+                        'Information technology, computing, hardware & networking'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'IT & Digital Banking',
+                    module: 'Module B',
+                    topic: 'Systems & Design',
+                    coverage: [
+                        'Information systems architectures, DBMS & data mining'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'IT & Digital Banking',
+                    module: 'Module C',
+                    topic: 'Banking Tech Applications',
+                    coverage: [
+                        'E-banking, digital payments, NPCI platforms & e-commerce'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'IT & Digital Banking',
+                    module: 'Module D',
+                    topic: 'System Security & Controls',
+                    coverage: [
+                        'Cyber security frameworks, audits & RBI security guidelines'
+                    ],
+                    hours: 10
+                }
+            ],
+            risk: [
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Risk Management',
+                    module: 'Module A',
+                    topic: 'Risk Framework',
+                    coverage: [
+                        'Risk management framework & asset liability management'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Risk Management',
+                    module: 'Module B',
+                    topic: 'Credit Risk',
+                    coverage: [
+                        'Credit rating models, obligor risk & credit derivatives'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Risk Management',
+                    module: 'Module C',
+                    topic: 'Market Risk',
+                    coverage: [
+                        'Market risk measurement, fixed income securities & VaR'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Risk Management',
+                    module: 'Module D',
+                    topic: 'Operational Risk',
+                    coverage: [
+                        'Operational risk frameworks, KRIs, technology & climate risk'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Risk Management',
+                    module: 'Module E',
+                    topic: 'Basel & RBI Guidelines',
+                    coverage: [
+                        'Basel III capital adequacy, ICAAP & risk-based supervision'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Risk Management',
+                    module: 'Module F',
+                    topic: 'Derivatives Risk',
+                    coverage: [
+                        'Derivatives, swaps, options, forwards risk mitigation'
+                    ],
+                    hours: 8
+                }
+            ],
+            central: [
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Central Banking',
+                    module: 'Module A',
+                    topic: 'Rationale & Functions',
+                    coverage: [
+                        'Central Bank functions & contemporary issues globally'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Central Banking',
+                    module: 'Module B',
+                    topic: 'Central Banking in India',
+                    coverage: [
+                        'Reserve Bank of India structure & financial development role'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Central Banking',
+                    module: 'Module C',
+                    topic: 'Monetary Policies',
+                    coverage: [
+                        'Monetary & credit policies, liquidity frameworks'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Central Banking',
+                    module: 'Module D',
+                    topic: 'FX Reserves Management',
+                    coverage: [
+                        'Foreign exchange reserves & Indian financial market constituents'
+                    ],
+                    hours: 8
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Central Banking',
+                    module: 'Module E',
+                    topic: 'Regulation & Supervision',
+                    coverage: [
+                        'Regulation, supervision mechanisms & financial stability'
+                    ],
+                    hours: 10
+                },
+                {
+                    subject: 'ELECTIVE',
+                    subjectName: 'Central Banking',
+                    module: 'Module F',
+                    topic: 'NBFCs & Primary Dealers',
+                    coverage: [
+                        'NBFC supervision & primary dealers operations in government bonds'
+                    ],
+                    hours: 8
+                }
+            ]
+        };
+
+        // MOCK INTERVIEW QUESTIONS DATABASE
+        const mockQuestionsData = {
+            ABM: [
+                {
+                    question: "Under Advanced Bank Management (ABM) credit analysis, how do you assess working capital finance requirements for corporate borrowers, and what is the role of MPBF?",
+                    options: [
+                        { text: "Excellent: Calculate the working capital cycle duration, project sales growth, assess the current ratio, and apply the Tandon Committee's Maximum Permissible Bank Finance (MPBF) formulas to determine gap funding.", score: 10, feedback: "Excellent answer. Outlines the exact Macmillan banking guidelines." },
+                        { text: "Good: Analyze the profit and loss account, look at the bank loan request, and check if the security offered covers the borrowing amount.", score: 6, feedback: "Good, but focuses too heavily on security rather than cash flow analysis." },
+                        { text: "Fair: Review the balance sheet and approve a loan amount equivalent to 20% of projected annual sales without calculating gap metrics.", score: 3, feedback: "Inadequate detail. Fails to account for the MPBF or credit gap frameworks." },
+                        { text: "Poor: Grant a fixed overdraft limit based purely on the promoter's credit rating and bank deposit accounts.", score: 0, feedback: "Incorrect. Violates credit assessment guidelines." }
+                    ]
+                },
+                {
+                    question: "Explain the difference between microeconomics and macroeconomics, and how they impact a commercial bank's asset portfolio.",
+                    options: [
+                        { text: "Excellent: Microeconomics focuses on individual borrower decisions and price models. Macroeconomics deals with aggregates like national inflation, GDP, and RBI monetary policy interest rates which directly affect interest spreads.", score: 10, feedback: "Perfect conceptual distinction with clear banking application." },
+                        { text: "Good: Microeconomics looks at small branch performance, and macroeconomics deals with the bank's head office and global branch targets.", score: 5, feedback: "Fails to grasp the academic economic definitions." },
+                        { text: "Fair: Microeconomics covers retail banking clients, while macroeconomics deals only with corporate borrowers and export credits.", score: 3, feedback: "Incorrect scope division." },
+                        { text: "Poor: Microeconomics is simple accounting math, and macroeconomics is international currency exchange arithmetic.", score: 0, feedback: "Incorrect." }
+                    ]
+                }
+            ],
+            BFM: [
+                {
+                    question: "Under BFM Module A (International Banking), how do you differentiate Nostro, Vostro, and Loro accounts, and what are their accounting treatment guidelines?",
+                    options: [
+                        { text: "Excellent: Nostro ('Our account with you') is a bank's foreign currency account maintained with a foreign correspondent bank. Vostro ('Your account with us') is a foreign bank's rupee account with us. Loro ('Their account') is a third-party foreign currency account.", score: 10, feedback: "Excellent explanation. Correctly states IIBF terminology." },
+                        { text: "Good: Nostro is for foreign currency transactions, and Vostro is for local currency deposits only.", score: 5, feedback: "Gives a basic description but lacks clear correspondent bank relations context." },
+                        { text: "Fair: Nostro is the bank's investment portfolio, and Vostro is the customer's savings accounts.", score: 2, feedback: "Incorrect definition." },
+                        { text: "Poor: These are internal names for credit cards and debit cards used by expatriates.", score: 0, feedback: "Incorrect." }
+                    ]
+                },
+                {
+                    question: "What is the purpose of the Capital Conservation Buffer (CCB) under Basel III norms, and what happens if a bank falls below the limit?",
+                    options: [
+                        { text: "Excellent: The CCB (2.5%) is designed to ensure banks build up capital outside periods of stress. If a bank falls below this buffer, it faces mandatory restrictions on dividend payouts, share buybacks, and discretionary bonuses.", score: 10, feedback: "Correct. Highlights the capital preservation constraints." },
+                        { text: "Good: The CCB is a reserve fund kept with the RBI to handle emergency bank run withdrawals.", score: 4, feedback: "Incorrect. Confuses the capital buffer with CRR or liquidity reserves." },
+                        { text: "Fair: It is a buffer to cover loans that are written off in rural areas.", score: 2, feedback: "Incorrect." },
+                        { text: "Poor: The buffer has no penalty and is purely advisory.", score: 0, feedback: "Incorrect." }
+                    ]
+                }
+            ],
+            ABFM: [
+                {
+                    question: "In corporate valuations under ABFM Module C, what is the core methodology of the Discounted Cash Flow (DCF) model and how do you calculate the terminal value?",
+                    options: [
+                        { text: "Excellent: Project Free Cash Flows (FCF) for a forecast period, discount them using the Weighted Average Cost of Capital (WACC), and add the discounted Terminal Value calculated via the Gordon Growth Model or multiple exit methods.", score: 10, feedback: "Excellent answer. Captures the mathematical and financial details." },
+                        { text: "Good: Add the net profits of the next 5 years and divide by the discount rate to get the net present value.", score: 5, feedback: "Flawed methodology. Neglects capital expenditures, working capital shifts, and terminal growth." },
+                        { text: "Fair: DCF is checking the book value of assets on the balance sheet and adjusting for depreciation.", score: 2, feedback: "Incorrect. Confuses DCF with asset-based valuation." },
+                        { text: "Poor: DCF is matching the company's stock price to its book value on the stock exchange.", score: 0, feedback: "Incorrect." }
+                    ]
+                }
+            ],
+            BRBL: [
+                {
+                    question: "Under the SARFAESI Act, 2002, what conditions must a bank satisfy to initiate enforcement of security interest against a defaulting borrower?",
+                    options: [
+                        { text: "Excellent: The debt must be secured, classified as an NPA, exceed Rs 1 Lakh, represent more than 20% of the principal and interest, and the bank must issue a 60-day demand notice under Section 13(2) allowing the borrower to raise objections.", score: 10, feedback: "Perfect legal accuracy. Details the key thresholds and sections." },
+                        { text: "Good: The borrower must stop paying, and the bank must get an eviction warrant from the local civil court first.", score: 4, feedback: "Incorrect. SARFAESI allows enforcement without civil court intervention." },
+                        { text: "Fair: The bank can take any asset of the borrower as long as the default is older than 30 days.", score: 2, feedback: "Incorrect." },
+                        { text: "Poor: SARFAESI applies only to unsecured gold loans and microfinance credits.", score: 0, feedback: "Incorrect." }
+                    ]
+                }
+            ],
+            ELECTIVE: [
+                {
+                    question: "In banking human resources, what is the role of a 360-degree performance appraisal and how does it benefit strategic alignment?",
+                    options: [
+                        { text: "Excellent: It gathers performance feedback from supervisors, peers, subordinates, and self-assessments to eliminate bias, identify core competency gaps, and build tailored learning plans that support organizational strategies.", score: 10, feedback: "Perfect overview of 360-degree appraisal benefits." },
+                        { text: "Good: It is an interview where the employee sits with all managers in a circle to discuss their salary increments.", score: 4, feedback: "Incorrect interpretation of 360-degree feedback." },
+                        { text: "Fair: It means checking employee logs 365 days a year to track attendance.", score: 1, feedback: "Incorrect." },
+                        { text: "Poor: It is a performance metric used solely to select employees for termination.", score: 0, feedback: "Incorrect." }
+                    ]
+                }
+            ]
+        };
+
+        // STATE MANAGEMENT VARIABLES
+        let currentSubjectFilter = 'ALL';
+        let activeElective = 'hrm';
+        let completedTopics = {}; // Map of topic_id -> boolean
+        let activeTab = 'matrix';
+
+        // Mock Interview active state variables
+        let interviewSubject = 'ABM';
+        let interviewQuestions = [];
+        let currentQuestionIndex = 0;
+        let selectedOptionIndex = null;
+        let interviewScore = 0;
+        let interviewHistory = [];
+
+        // LOAD ON STARTUP
+        window.onload = function() {
+            // Check auth state
+            if (localStorage.getItem('caiib_logged_in') === 'true') {
+                document.getElementById('auth-overlay').style.display = 'none';
+                document.getElementById('app-container').style.display = 'block';
+                loadData();
+            }
+        };
+
+        // LOGIN SYSTEM
+        function attemptLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if (user === 'caiib_prep' && pass === 'Pass_June2026!') {
+                localStorage.setItem('caiib_logged_in', 'true');
+                document.getElementById('auth-overlay').style.display = 'none';
+                document.getElementById('app-container').style.display = 'block';
+                loadData();
+            } else {
+                document.getElementById('auth-error').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('caiib_logged_in');
+            document.getElementById('auth-overlay').style.display = 'flex';
+            document.getElementById('app-container').style.display = 'none';
+        }
+
+        // LOAD LOCAL DATABASE STATE
+        function loadData() {
+            // Load completions
+            const savedCompletions = localStorage.getItem('caiib_completions');
+            if (savedCompletions) {
+                completedTopics = JSON.parse(savedCompletions);
+            }
+            
+            // Load elective preference
+            const savedElective = localStorage.getItem('caiib_active_elective');
+            if (savedElective) {
+                activeElective = savedElective;
+                document.getElementById('electiveSelect').value = activeElective;
+            }
+
+            // Load interview history
+            const savedHistory = localStorage.getItem('caiib_interview_history');
+            if (savedHistory) {
+                interviewHistory = JSON.parse(savedHistory);
+            }
+
+            renderMatrixTable();
+            updateDashboardMetrics();
+            renderInterviewHistory();
+        }
+
+        // COMPILE DYNAMIC MATRIX DATA
+        function getCombinedMatrix() {
+            const electiveItems = electivesData[activeElective] || [];
+            return [...rawSyllabusData, ...electiveItems];
+        }
+
+        // RENDER STUDY MATRIX TABLE
+        function renderMatrixTable() {
+            const tbody = document.getElementById('matrixTableBody');
+            tbody.innerHTML = '';
+            
+            const matrixData = getCombinedMatrix();
+            const query = document.getElementById('searchInput').value.toLowerCase();
+
+            matrixData.forEach((item, index) => {
+                const topicId = `${item.subject}_${item.module}_${item.topic.replace(/\s+/g, '')}`;
+                
+                // Subject category checks
+                if (currentSubjectFilter !== 'ALL') {
+                    if (currentSubjectFilter === 'ELECTIVE' && item.subject !== 'ELECTIVE') return;
+                    if (currentSubjectFilter !== 'ELECTIVE' && item.subject !== currentSubjectFilter) return;
+                }
+
+                // Search query filter
+                if (query) {
+                    const textContent = `${item.subjectName} ${item.module} ${item.topic} ${item.coverage.join(' ')}`.toLowerCase();
+                    if (!textContent.includes(query)) return;
+                }
+
+                // Generate table row
+                const tr = document.createElement('tr');
+                
+                // Badges selector
+                let badgeClass = 'badge-abm';
+                if (item.subject === 'BFM') badgeClass = 'badge-bfm';
+                else if (item.subject === 'ABFM') badgeClass = 'badge-abfm';
+                else if (item.subject === 'BRBL') badgeClass = 'badge-brbl';
+                else if (item.subject === 'ELECTIVE') badgeClass = 'badge-elective';
+
+                const subjectLabel = item.subject === 'ELECTIVE' ? activeElective.toUpperCase() : item.subject;
+
+                // Build coverage items
+                let coverageLi = '';
+                item.coverage.forEach(cov => {
+                    coverageLi += `<li>${cov}</li>`;
+                });
+
+                // Generate reference query parameters based on defined syllabus and key focus items
+                const subLabel = item.subject === 'ELECTIVE' ? activeElective.toUpperCase() : item.subject;
+                const coverageWords = item.coverage.map(c => c.replace(/[:&,()\-]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 4).join(' ')).join(' ');
+                const cleanTopic = encodeURIComponent(`caiib ${subLabel} ${item.module} ${item.topic} ${coverageWords}`.replace(/\s+/g, ' ').trim());
+                const readLink = `https://www.google.com/search?q=site:edutap.in+${cleanTopic}`;
+                const videoLink = `https://www.youtube.com/results?search_query=${cleanTopic}`;
+
+                const isChecked = completedTopics[topicId] ? 'checked' : '';
+
+                tr.innerHTML = `
+                    <td><span class="badge ${badgeClass}">${subjectLabel}</span></td>
+                    <td>
+                        <div class="module-title">${item.topic}</div>
+                        <div class="module-id">${item.module}</div>
+                    </td>
+                    <td>
+                        <ul class="coverage-list">${coverageLi}</ul>
+                    </td>
+                    <td style="text-align: center;">
+                        <a href="${readLink}" target="_blank" class="btn-link">
+                            <span class="link-icon">📖</span> Read
+                        </a>
+                    </td>
+                    <td style="text-align: center;">
+                        <a href="${videoLink}" target="_blank" class="btn-link youtube">
+                            <span class="link-icon">▶️</span> Playlists
+                        </a>
+                    </td>
+                    <td style="text-align: center; vertical-align: middle;">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="check_${topicId}" onchange="toggleTopic('${topicId}')" ${isChecked}>
+                            <span class="checkmark"></span>
+                            <span class="completed-text">Done</span>
+                        </label>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // SAVE COMPLETED STATE
+        function toggleTopic(topicId) {
+            const checkbox = document.getElementById(`check_${topicId}`);
+            if (checkbox.checked) {
+                completedTopics[topicId] = true;
+            } else {
+                delete completedTopics[topicId];
+            }
+            localStorage.setItem('caiib_completions', JSON.stringify(completedTopics));
+            updateDashboardMetrics();
+        }
+
+        // UPDATE METRIC STATE LOGIC
+        function updateDashboardMetrics() {
+            const matrixData = getCombinedMatrix();
+            const totalCount = matrixData.length;
+            
+            let completedCount = 0;
+            let remainingHrs = 0;
+
+            matrixData.forEach(item => {
+                const topicId = `${item.subject}_${item.module}_${item.topic.replace(/\s+/g, '')}`;
+                if (completedTopics[topicId]) {
+                    completedCount++;
+                } else {
+                    remainingHrs += item.hours;
+                }
+            });
+
+            // Calculate percentage
+            const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+            
+            document.getElementById('compPercent').innerText = `${percent}%`;
+            document.getElementById('compRatio').innerText = `${completedCount} of ${totalCount} Modules Completed`;
+            document.getElementById('compProgressFill').style.width = `${percent}%`;
+            document.getElementById('remainingHours').innerText = `${remainingHrs} hrs`;
+
+            // Check if any subject is fully completed to unlock the Mock Interview tab
+            const subjects = ['ABM', 'BFM', 'ABFM', 'BRBL', 'ELECTIVE'];
+            let unlockedAny = false;
+
+            subjects.forEach(sub => {
+                const subTopics = matrixData.filter(i => i.subject === sub);
+                const subCompleted = subTopics.every(i => {
+                    const topicId = `${i.subject}_${i.module}_${i.topic.replace(/\s+/g, '')}`;
+                    return completedTopics[topicId] === true;
+                });
+                if (subCompleted && subTopics.length > 0) {
+                    unlockedAny = true;
+                }
+            });
+
+            const statusText = document.getElementById('interviewStatusText');
+            const statusDesc = document.getElementById('interviewStatusDesc');
+
+            if (unlockedAny) {
+                statusText.innerText = 'Unlocked';
+                statusText.style.color = 'var(--accent)';
+                statusDesc.innerText = 'Examiner is ready for viva sessions!';
+            } else {
+                statusText.innerText = 'Pending';
+                statusText.style.color = 'var(--text-muted)';
+                statusDesc.innerText = 'Complete any paper to unlock mock exam grading.';
+            }
+        }
+
+        // DYNAMIC FILTER TRIGGER
+        function filterSubject(subject) {
+            currentSubjectFilter = subject;
+            
+            // Toggle active classes on tabs
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderMatrixTable();
+        }
+
+        // ELECTIVE PREFERENCE ALTERATION
+        function changeElective() {
+            activeElective = document.getElementById('electiveSelect').value;
+            localStorage.setItem('caiib_active_elective', activeElective);
+            
+            renderMatrixTable();
+            updateDashboardMetrics();
+        }
+
+        // SEARCH TRIGGER
+        function searchMatrix() {
+            renderMatrixTable();
+        }
+
+        // SWITCH ACTIVE PANELS
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`tab-${tab}`).classList.add('active');
+
+            if (tab === 'matrix') {
+                document.getElementById('content-matrix').style.display = 'block';
+                document.getElementById('content-interview').style.display = 'none';
+            } else {
+                document.getElementById('content-matrix').style.display = 'none';
+                document.getElementById('content-interview').style.display = 'block';
+            }
+        }
+
+        // --- MOCK INTERVIEW CORE LOGIC ---
+        function startInterview() {
+            const subj = document.getElementById('interviewSubjectSelect').value;
+            interviewSubject = subj;
+            
+            const rawQuestions = mockQuestionsData[subj] || mockQuestionsData['ELECTIVE'];
+            
+            // Shallow clone questions
+            interviewQuestions = JSON.parse(JSON.stringify(rawQuestions));
+            currentQuestionIndex = 0;
+            interviewScore = 0;
+
+            document.getElementById('interview-intro-state').style.display = 'none';
+            document.getElementById('interview-active-state').style.display = 'block';
+            document.getElementById('interview-result-state').style.display = 'none';
+            
+            const displaySubj = subj === 'ELECTIVE' ? activeElective.toUpperCase() : subj;
+            document.getElementById('interviewSubjectLabel').innerText = `SUBJECT: ${displaySubj}`;
+
+            renderInterviewQuestion();
+        }
+
+        function renderInterviewQuestion() {
+            if (currentQuestionIndex >= interviewQuestions.length) {
+                showInterviewResult();
+                return;
+            }
+
+            selectedOptionIndex = null;
+            document.getElementById('btnNextQuestion').disabled = true;
+            document.getElementById('interviewFeedbackBox').style.display = 'none';
+            
+            document.getElementById('interviewQuestionProgress').innerText = `Question ${currentQuestionIndex + 1} of ${interviewQuestions.length}`;
+            
+            const q = interviewQuestions[currentQuestionIndex];
+            document.getElementById('interviewQuestionText').innerText = q.question;
+
+            const container = document.getElementById('interviewOptionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.onclick = () => selectOption(idx);
+                card.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                    <div>${opt.text}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(index) {
+            selectedOptionIndex = index;
+            
+            const container = document.getElementById('interviewOptionsContainer');
+            const cards = container.querySelectorAll('.option-card');
+            
+            cards.forEach((card, idx) => {
+                card.classList.remove('selected', 'success');
+                if (idx === index) {
+                    card.classList.add('selected');
+                }
+            });
+
+            // Instantly reveal feedback
+            const q = interviewQuestions[currentQuestionIndex];
+            const opt = q.options[index];
+            
+            const feedbackBox = document.getElementById('interviewFeedbackBox');
+            feedbackBox.style.display = 'block';
+            feedbackBox.innerHTML = `<strong>Examiner Feedback:</strong> ${opt.feedback}`;
+
+            if (opt.score === 10) {
+                cards[index].classList.add('success');
+            }
+
+            document.getElementById('btnNextQuestion').disabled = false;
+        }
+
+        function nextInterviewQuestion() {
+            // Add score
+            const q = interviewQuestions[currentQuestionIndex];
+            const opt = q.options[selectedOptionIndex];
+            interviewScore += opt.score;
+
+            currentQuestionIndex++;
+            renderInterviewQuestion();
+        }
+
+        function showInterviewResult() {
+            document.getElementById('interview-active-state').style.display = 'none';
+            document.getElementById('interview-result-state').style.display = 'block';
+
+            const maxScore = interviewQuestions.length * 10;
+            document.getElementById('interviewScoreDisplay').innerText = `${interviewScore} / ${maxScore}`;
+
+            const desc = document.getElementById('interviewResultDesc');
+            const emoji = document.getElementById('resultEmoji');
+            
+            const pct = (interviewScore / maxScore) * 100;
+            if (pct >= 80) {
+                emoji.innerText = '🏆';
+                desc.innerText = 'Outstanding Performance! You have demonstrated master-level banking comprehension. Examiner has qualified your viva.';
+            } else if (pct >= 50) {
+                emoji.innerText = '👍';
+                desc.innerText = 'Satisfactory response. Review reference textbooks and repeat the viva to achieve expert grades.';
+            } else {
+                emoji.innerText = '⚠️';
+                desc.innerText = 'Syllabus retention is low. Go through the reading links and play lists again to clear your concepts.';
+            }
+
+            // Log attempt
+            const attempt = {
+                subject: interviewSubject === 'ELECTIVE' ? activeElective.toUpperCase() : interviewSubject,
+                score: interviewScore,
+                total: maxScore,
+                timestamp: new Date().toLocaleString()
+            };
+
+            interviewHistory.unshift(attempt);
+            localStorage.setItem('caiib_interview_history', JSON.stringify(interviewHistory));
+
+            renderInterviewHistory();
+        }
+
+        function renderInterviewHistory() {
+            const list = document.getElementById('interviewHistoryList');
+            if (interviewHistory.length === 0) {
+                list.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding-top:2rem;">No interview records. Start a session to log scores.</p>`;
+                return;
+            }
+
+            list.innerHTML = '';
+            interviewHistory.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'history-item';
+                card.innerHTML = `
+                    <div>
+                        <div style="font-weight:700;">Subject: ${item.subject}</div>
+                        <div style="font-size:0.7rem; color:var(--text-muted);">${item.timestamp}</div>
+                    </div>
+                    <div class="history-score">${item.score} / ${item.total}</div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function exitInterview() {
+            document.getElementById('interview-intro-state').style.display = 'block';
+            document.getElementById('interview-active-state').style.display = 'none';
+            document.getElementById('interview-result-state').style.display = 'none';
+        }
+
+        function restartInterview() {
+            startInterview();
+        }
+    </script>
+</body>
+</html>
